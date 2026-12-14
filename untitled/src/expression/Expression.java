@@ -17,21 +17,24 @@ import java.util.function.Predicate;
 public abstract class Expression {
     //Reading Tree
     public abstract List<Expression> allNodes();//returns all subnodes
-    public abstract List<FactorGroup> factorGroups();   //Factors grouped by being multiplied or divided
-    public abstract List<Expression> outerMostFactors();//outer most factors
     public abstract ReplacementInfo removeAndUpdate(List<? extends Expression> es); //allows for es that don't exist in the tree
     public abstract ReplacementInfo replaceAndUpdate(List<? extends Expression> es, List<? extends Expression> fs);
     //allows for es that don't exist in the tree. make sure to update after each replacement
     public abstract ReplacementInfo replaceAndUpdate(List<? extends Expression> es, Expression e, Expression f);//
-    public abstract ReplacementInfo replaceAndUpdate(FactorGroup group, Expression f);//special of previous method
-    public abstract List<FactorGroup> numFactors();//factors that are considered in a numerator of the expression
-    public abstract List<FactorGroup> numFactorsShallow();//factors that are considered in a numerator of the expression
-    public abstract List<Expression> numFracFactors();//factors that are part of a numerator of an actual fraction
+    //replaces e with f and removes all es other than the "e part" of es
+
+    public abstract List<FactorGroup> factorGroups();   //Factors grouped by being multiplied or divided
+
+//    public abstract ReplacementInfo replaceAndUpdate(FactorGroup group, Expression f);//special of previous method
+//    public abstract List<FactorGroup> numFactors();//factors that are considered in a numerator of the expression
+//    public abstract List<FactorGroup> numFactorsShallow();//factors that are considered in a numerator of the expression
+//    public abstract List<Expression> numFracFactors();//factors that are part of a numerator of an actual fraction
     public abstract Expression setGroupFactors(List<FactorGroup> list, int i); //set
-    public abstract List<Expression> denomFactors();//all factors within denominators
-    public abstract List<FactorGroup> denomFactorsShallow();//all factors within numerator of a one-level deep denominator
-    public abstract List<List<FactorGroup>> numDenomFactors();//
-    public abstract Expression removeMinusSignsAndUpdate(List<Expression> es);//input might be wrong
+//    public abstract Expression removeMinusSignsAndUpdate(List<Expression> es);//input might be wrong
+//    public abstract List<Expression> outerMostFactors();//outer most factors
+    //    public abstract List<Expression> denomFactors();//all factors within denominators
+    //    public abstract List<FactorGroup> denomFactorsShallow();//all factors within numerator of a one-level deep denominator
+    //    public abstract List<List<FactorGroup>> numDenomFactors();//
 
     //Will implement later
     public abstract Expression gcf(Expression e);
@@ -469,5 +472,6 @@ public abstract class Expression {
     public static class ReplacementInfo{
         Expression e;//result from replacement
         Function<Expression,Expression> f;//updates function indices
+        public compose()
     }
 }
